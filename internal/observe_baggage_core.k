@@ -1,4 +1,4 @@
-namespace core;
+namespace observe_baggage_core;
 
 import std;
 

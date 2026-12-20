@@ -1,7 +1,7 @@
 namespace observe_baggage;
 
 import std;
-import .internal.core;
+import .internal.observe_baggage_core;
 
 struct Baggage {
     max_items:   i64         = 8,
@@ -28,7 +28,7 @@ fn baggage_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn attach_baggage(bg: Baggage&, key: const u8[:], val: const u8[:]) -> AttachResult {
-    if !core::valid_token(key) || !core::valid_token(val) {
+    if !observe_baggage_core::valid_token(key) || !observe_baggage_core::valid_token(val) {
         return AttachResult { ok: false, rc: 1, count_after: bg.count, bytes_after: bg.total_bytes };
     }
     var pos: i64 = -1;

@@ -1,6 +1,6 @@
 package {
     name = "observe_baggage"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0836 K 链路附加属性 (开发与运维 / 可观测性)"
