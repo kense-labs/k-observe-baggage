@@ -1,0 +1,8 @@
+{
+  "scope": "W3C Trace Baggage 链路附加属性容器，校验键名/值字符合法性、去重更新、条目上限与总字节预算。",
+  "domain": "容量上限、字节预算、合法/非法键名与更新覆盖共 36 组附加验证。",
+  "mutant": [
+    "    if bg.total_bytes + delta > bg.max_bytes {",
+    "    if bg.total_bytes > bg.max_bytes {"
+  ]
+}
