@@ -1,6 +1,6 @@
 # k-observe-baggage
 
-K0836 · 链路附加属性 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0836 · 链路附加属性 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 W3C Trace Baggage 链路附加属性容器，校验键名/值字符合法性、去重更新、条目上限与总字节预算。
 
@@ -11,7 +11,7 @@ W3C Trace Baggage 链路附加属性容器，校验键名/值字符合法性、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import observe_baggage;`：
 
 ```sh
-k add kense-labs/k-observe-baggage --version "^0.1.0"
+k add kense-labs/k-observe-baggage --version "^0.1.1"
 k lock
 k audit
 ```
