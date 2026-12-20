@@ -11,5 +11,14 @@ fn main() {
     let e = observe_baggage::attach_baggage(bg, "region", "us"); // 6+1+2=9 -> 26 > 20
     assert(!e.ok && e.rc == 3 && bg.count == 2);
     assert(observe_baggage::baggage_diagnostic(e.rc) == "baggage_byte_budget_exceeded");
+    assert(observe_baggage::baggage_diagnostic(99) == "unknown_error");
+    let e1 = observe_baggage::attach_baggage(bg, "", "v");
+    assert(!e1.ok && e1.rc == 1);
+    let ru = observe_baggage::attach_baggage(bg, "tenant", "t2");
+    assert(ru.ok && ru.count_after == 2 && ru.bytes_after == 17);
+    var bg2 = observe_baggage::Baggage { max_items: 1, max_bytes: 64, .. };
+    assert(observe_baggage::attach_baggage(bg2, "a", "1").ok);
+    let e2 = observe_baggage::attach_baggage(bg2, "b", "2");
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
