@@ -2,7 +2,7 @@ namespace observe_baggage_core;
 
 import std;
 
-fn valid_token(s: const u8[:]) -> bool {
+inline fn valid_token(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 32 { return false; }
     for i in 0..s.len {
         let b = s[i];
